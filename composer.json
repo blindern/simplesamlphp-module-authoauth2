@@ -10,7 +10,7 @@
   "license": "LGPL-2.1-only",
   "require": {
     "php": "^8.1",
-    "simplesamlphp/composer-module-installer": "^1.1",
+    "simplesamlphp/composer-module-installer": "^1.1 || ^2.0",
     "league/oauth2-client": "^2.7",
     "simplesamlphp/simplesamlphp": "^v2.3",
     "firebase/php-jwt": "^5.5|^6|^7",
