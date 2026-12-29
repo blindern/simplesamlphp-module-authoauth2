@@ -6,6 +6,10 @@ permissions:
   pull-requests: write
   contents: read
 
+env:
+  # Test even when a dependency has a known vulnerability; the login service in blindern/drift does the blocking
+  COMPOSER_POLICY_ADVISORIES_BLOCK: 0
+
 jobs:
   basic-tests:
     name: Syntax and unit tests, PHP ${{ matrix.php-versions }}, ${{ matrix.operating-system }}
@@ -14,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         operating-system: [ubuntu-latest]
-        php-versions: ['8.1', '8.2', '8.3', '8.4']
+        php-versions: ['8.1', '8.2', '8.3', '8.4', '8.5']
 
     steps:
       - name: Setup PHP, with composer and extensions
